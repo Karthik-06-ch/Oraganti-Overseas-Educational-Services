@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import {
   Compass,
   FileCheck2,
@@ -29,6 +29,17 @@ interface HomePageProps {
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const officeStatus = useOfficeStatus();
+  const servicesSectionRef = useRef<HTMLElement | null>(null);
+  const approachSectionRef = useRef<HTMLElement | null>(null);
+
+  const scrollToSection = (sectionRef: React.RefObject<HTMLElement | null>) => {
+    if (!sectionRef.current) return;
+    const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 72;
+    const targetTop =
+      sectionRef.current.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+    window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+  };
+
   const cardIcons = {
     admissions: <Compass className="w-4 h-4" />,
     visa: <FileCheck2 className="w-4 h-4" />,
@@ -245,7 +256,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </section>
 
       {/* (02) SERVICES — 3 HoverLiftCards (-8px) */}
-      <section className="max-w-[1360px] mx-auto px-6 sm:px-10 pt-8 pb-24">
+      <section ref={servicesSectionRef} className="max-w-[1360px] mx-auto px-6 sm:px-10 pt-8 pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
           <div className="lg:col-span-7">
             <RevealItem>
@@ -373,49 +384,75 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
               <div className="lg:col-span-5">
-                <p className="text-[12px] text-white/60">
-                  Based on verified Google client feedback in Moosarambagh, Hyderabad.
+                <p className="text-[12.5px] leading-[1.5] text-white/75 max-w-[360px]">
+                  Google rating as of December 2026. Visa decisions rest with the relevant
+                  authorities.
                 </p>
               </div>
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-8">
-                {[
-                  {
-                    val: '5.0 ★',
-                    desc: 'Client rating on Google',
-                    active: true,
-                    route: 'approach' as PageRoute,
-                  },
-                  {
-                    val: '1 Wk',
-                    desc: 'Fast-track placement turnaround',
-                    active: false,
-                    route: 'services' as PageRoute,
-                  },
-                  {
-                    val: '0',
-                    desc: 'Complications in UK Ballot filing',
-                    active: false,
-                    route: 'insights' as PageRoute,
-                  },
-                ].map((kpi, idx) => (
-                  <RevealItem key={kpi.val} delay={idx * 0.1} y={14}>
-                    <div className="text-[42px] sm:text-[50px] font-normal tracking-[-0.035em] mb-2">
-                      {kpi.val}
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-8 items-stretch">
+                <RevealItem delay={0} y={14} className="h-full flex flex-col justify-between">
+                  <div>
+                    <div className="text-[42px] sm:text-[50px] font-normal tracking-[-0.035em] leading-none mb-3">
+                      5.0 ★
                     </div>
-                    <p className="text-[12.5px] text-white/70 mb-4">{kpi.desc}</p>
+                    <p className="text-[13px] leading-[1.5] text-white/85 mb-5">
+                      Rating from 6 Google reviews
+                    </p>
+                  </div>
+                  <div>
+                    <a
+                      href={BUSINESS.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Open Oraganti Overseas Educational Services Google Maps listing with 5.0 star rating from 6 Google reviews in a new tab"
+                      className="group w-8 h-8 rounded-full flex items-center justify-center cursor-pointer transition-colors bg-[#C6F662] text-[#111C14] hover:bg-[#d2f97d]"
+                    >
+                      <ArrowRight className="w-3.5 h-3.5 -rotate-45 group-hover:rotate-0 transition-transform duration-200" />
+                    </a>
+                  </div>
+                </RevealItem>
+
+                <RevealItem delay={0.1} y={14} className="h-full flex flex-col justify-between">
+                  <div>
+                    <div className="text-[42px] sm:text-[50px] font-normal tracking-[-0.035em] leading-none mb-3">
+                      4
+                    </div>
+                    <p className="text-[13px] leading-[1.5] text-white/85 mb-5">
+                      Guided stages: Diagnose, Prepare, Execute, Settle
+                    </p>
+                  </div>
+                  <div>
                     <button
                       type="button"
-                      onClick={() => onNavigate(kpi.route)}
-                      className={`group w-8 h-8 rounded-full flex items-center justify-center cursor-pointer transition-colors ${
-                        kpi.active
-                          ? 'bg-[#C6F662] text-[#111C14]'
-                          : 'bg-white/12 text-white hover:bg-white/25'
-                      }`}
+                      onClick={() => scrollToSection(approachSectionRef)}
+                      aria-label="Scroll to Approach section showing the 4 guided stages: Diagnose, Prepare, Execute, Settle"
+                      className="group w-8 h-8 rounded-full flex items-center justify-center cursor-pointer transition-colors bg-white/15 text-white hover:bg-white/25"
                     >
                       <ArrowRight className="w-3.5 h-3.5 -rotate-45 group-hover:rotate-0 transition-transform duration-200" />
                     </button>
-                  </RevealItem>
-                ))}
+                  </div>
+                </RevealItem>
+
+                <RevealItem delay={0.2} y={14} className="h-full flex flex-col justify-between">
+                  <div>
+                    <div className="text-[42px] sm:text-[50px] font-normal tracking-[-0.035em] leading-none mb-3">
+                      3
+                    </div>
+                    <p className="text-[13px] leading-[1.5] text-white/85 mb-5">
+                      Service areas: Admissions, Visa Advisory, Careers
+                    </p>
+                  </div>
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection(servicesSectionRef)}
+                      aria-label="Scroll to Services section showing the 3 service areas: Admissions, Visa Advisory, Careers"
+                      className="group w-8 h-8 rounded-full flex items-center justify-center cursor-pointer transition-colors bg-white/15 text-white hover:bg-white/25"
+                    >
+                      <ArrowRight className="w-3.5 h-3.5 -rotate-45 group-hover:rotate-0 transition-transform duration-200" />
+                    </button>
+                  </div>
+                </RevealItem>
               </div>
             </div>
           </div>
@@ -423,7 +460,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </section>
 
       {/* (04) APPROACH — Stepped Staircase Dark Green Card */}
-      <section className="px-2 sm:px-3 pb-20">
+      <section ref={approachSectionRef} className="px-2 sm:px-3 pb-20">
         <div className="rounded-[22px] bg-[#1D3524] text-white px-6 sm:px-10 py-16 sm:py-20 max-w-full">
           <div className="max-w-[1320px] mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-14 border-b border-white/15">
