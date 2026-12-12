@@ -391,13 +391,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   authorities.
                 </p>
               </div>
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-8 items-stretch">
-                <RevealItem delay={0} y={14} className="h-full flex flex-col justify-between">
+              <div className="lg:col-span-7 grid grid-cols-3 gap-3 sm:gap-8 items-stretch">
+                <RevealItem delay={0} y={14} className="min-w-0 h-full flex flex-col justify-between">
                   <div>
-                    <div className="text-[42px] sm:text-[50px] font-normal tracking-[-0.035em] leading-none mb-3">
+                    <div className="text-[24px] sm:text-[50px] font-normal tracking-[-0.035em] leading-none whitespace-nowrap mb-2 sm:mb-3">
                       5.0 ★
                     </div>
-                    <p className="text-[13px] leading-[1.5] text-white/85 mb-5">
+                    <p className="text-[11px] sm:text-[13px] leading-[1.4] sm:leading-[1.5] text-white/85 mb-4 sm:mb-5">
                       Rating from 6 Google reviews
                     </p>
                   </div>
@@ -414,12 +414,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </div>
                 </RevealItem>
 
-                <RevealItem delay={0.1} y={14} className="h-full flex flex-col justify-between">
+                <RevealItem delay={0.1} y={14} className="min-w-0 h-full flex flex-col justify-between">
                   <div>
-                    <div className="text-[42px] sm:text-[50px] font-normal tracking-[-0.035em] leading-none mb-3">
+                    <div className="text-[24px] sm:text-[50px] font-normal tracking-[-0.035em] leading-none mb-2 sm:mb-3">
                       4
                     </div>
-                    <p className="text-[13px] leading-[1.5] text-white/85 mb-5">
+                    <p className="text-[11px] sm:text-[13px] leading-[1.4] sm:leading-[1.5] text-white/85 mb-4 sm:mb-5">
                       Guided stages: Diagnose, Prepare, Execute, Settle
                     </p>
                   </div>
@@ -435,12 +435,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </div>
                 </RevealItem>
 
-                <RevealItem delay={0.2} y={14} className="h-full flex flex-col justify-between">
+                <RevealItem delay={0.2} y={14} className="min-w-0 h-full flex flex-col justify-between">
                   <div>
-                    <div className="text-[42px] sm:text-[50px] font-normal tracking-[-0.035em] leading-none mb-3">
+                    <div className="text-[24px] sm:text-[50px] font-normal tracking-[-0.035em] leading-none mb-2 sm:mb-3">
                       3
                     </div>
-                    <p className="text-[13px] leading-[1.5] text-white/85 mb-5">
+                    <p className="text-[11px] sm:text-[13px] leading-[1.4] sm:leading-[1.5] text-white/85 mb-4 sm:mb-5">
                       Service areas: Admissions, Visa Advisory, Careers
                     </p>
                   </div>
