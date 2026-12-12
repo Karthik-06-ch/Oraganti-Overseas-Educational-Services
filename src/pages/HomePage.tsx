@@ -56,21 +56,23 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     <div>
       {/* HERO SECTION (Fits cleanly inside 100vh on standard laptop viewports) */}
       <section className="px-2 sm:px-3 pt-2">
-        <div className="relative min-h-[calc(100vh-84px)] min-h-[540px] rounded-[22px] overflow-hidden bg-[#1D2D22] text-white flex flex-col justify-between">
-          <img
-            src="/images/background.png"
-            alt="Oraganti Overseas background"
-            className="absolute inset-0 w-full h-full object-cover object-[71%_18%] lg:object-center"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(20,30,23,0.12) 0%, rgba(16,28,20,0.38) 45%, rgba(12,22,15,0.9) 100%)',
-            }}
-          />
+        <div className="hero-card relative min-h-[calc(100vh-84px)] min-h-[540px] rounded-[22px] overflow-hidden bg-[#1D2D22] text-white flex flex-col justify-between">
+          <div className="hero-media-wrap absolute inset-0">
+            <img
+              src="/images/background.png"
+              alt="Oraganti Overseas background"
+              className="hero-media w-full h-full object-cover object-[71%_18%] lg:object-center"
+            />
+            <div
+              className="hero-scrim absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(20,30,23,0.12) 0%, rgba(16,28,20,0.38) 45%, rgba(12,22,15,0.9) 100%)',
+              }}
+            />
+          </div>
 
-          <div className="relative z-10 max-w-[1360px] w-full mx-auto px-6 sm:px-10 pt-12 sm:pt-16 pb-8 sm:pb-10 mt-auto">
+          <div className="hero-content relative z-10 max-w-[1360px] w-full mx-auto px-6 sm:px-10 pt-12 sm:pt-16 pb-8 sm:pb-10 mt-auto">
             <RevealItem trigger="mount" delay={0.08} y={6} blur={4}>
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/15 text-[12px] text-white/95 mb-5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#C6F662]" />
@@ -89,7 +91,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     { text: 'shape', italic: true },
                     { text: "what's next." },
                   ]}
-                  className="text-[42px] sm:text-[60px] lg:text-[70px] font-normal leading-[1.01] tracking-[-0.038em] text-white mb-5"
+                  className="hero-headline text-[42px] sm:text-[60px] lg:text-[70px] font-normal leading-[1.01] tracking-[-0.038em] text-white mb-5"
                 />
 
                 <RevealItem trigger="mount" delay={0.34} y={10} blur={6}>
@@ -99,7 +101,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     placements — from our Moosarambagh desk to arrival abroad.
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="hero-actions flex flex-wrap items-center gap-3">
                     <ActionPill
                       label="Book a consultation"
                       variant="lime"
@@ -117,7 +119,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               {/* Bottom-Right Frosted Status Card with 3 overlapping advisor circles */}
               <div className="lg:col-span-5 lg:flex lg:justify-end">
                 <RevealItem trigger="mount" delay={0.4} y={12} blur={6}>
-                  <div className="w-full sm:w-[345px] rounded-[18px] bg-white/12 backdrop-blur-xl border border-white/20 p-5 text-white shadow-2xl">
+                  <div className="hero-status-card w-full sm:w-[345px] rounded-[18px] bg-white/12 backdrop-blur-xl border border-white/20 p-5 text-white shadow-2xl">
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-2.5">
                         <div className="flex -space-x-2">
