@@ -126,7 +126,7 @@ export const FooterAndCTA: React.FC<FooterAndCTAProps> = ({ onNavigate }) => {
         <img
           src="/images/cta-hills.jpg"
           alt="Rolling green hills"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-75"
+          className="absolute inset-0 w-full h-full object-cover object-[center_26%] lg:object-center opacity-75"
         />
         <div
           className="absolute inset-0"

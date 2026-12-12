@@ -283,7 +283,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               <img
                 src={practice.image}
                 alt={practice.titlePrefix}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-[center_20%]"
               />
               <div className="absolute bottom-5 left-5 right-5 rounded-[14px] bg-black/45 backdrop-blur-xl border border-white/20 p-5 text-white flex items-center justify-between gap-4">
                 <span className="text-[36px] sm:text-[42px] font-normal tracking-[-0.035em] leading-none">

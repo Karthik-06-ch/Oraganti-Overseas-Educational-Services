@@ -60,13 +60,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <img
             src="/images/background.png"
             alt="Oraganti Overseas background"
-            className="absolute inset-0 w-full h-full object-cover object-center"
+            className="absolute inset-0 w-full h-full object-cover object-[71%_18%] lg:object-center"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(20,30,23,0.18) 0%, rgba(16,28,20,0.45) 55%, rgba(12,22,15,0.88) 100%)',
+                'linear-gradient(180deg, rgba(20,30,23,0.12) 0%, rgba(16,28,20,0.38) 45%, rgba(12,22,15,0.9) 100%)',
             }}
           />
 
@@ -124,12 +124,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                           <img
                             src="/images/team-1.jpg"
                             alt="Advisor"
-                            className="w-7 h-7 rounded-full object-cover border border-white/60 grayscale"
+                            className="w-7 h-7 rounded-full object-cover object-[center_20%] border border-white/60 grayscale"
                           />
                           <img
                             src="/images/practice-placement.jpg"
                             alt="Visa Desk"
-                            className="w-7 h-7 rounded-full object-cover border border-white/60 grayscale"
+                            className="w-7 h-7 rounded-full object-cover object-[center_20%] border border-white/60 grayscale"
                           />
                           <span className="w-7 h-7 rounded-full bg-[#1D3524] border border-white/60 flex items-center justify-center text-[10px] font-semibold text-[#C6F662]">
                             5.0
@@ -355,13 +355,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <img
             src="/images/12345.webp"
             alt="Oraganti Overseas impact backdrop"
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-80"
+            className="absolute inset-0 w-full h-full object-cover object-[80%_22%] lg:object-center opacity-80"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(16,28,20,0.45) 0%, rgba(12,22,15,0.78) 100%)',
+                'linear-gradient(180deg, rgba(16,28,20,0.48) 0%, rgba(12,22,15,0.84) 100%)',
             }}
           />
 
@@ -527,7 +527,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       <img
                         src={col.image}
                         alt={`${col.step} ${col.title}`}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-[center_18%]"
                       />
                     </div>
                     <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.1em] text-[#C6F662] mb-3">
@@ -688,7 +688,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   <img
                     src={article.image}
                     alt={article.title}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-[65%_35%]"
                   />
                   <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/85 backdrop-blur-md text-[11px] font-medium text-[#171A16]">
                     {article.category}

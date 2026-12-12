@@ -325,7 +325,7 @@ export const ApproachPage: React.FC<ApproachPageProps> = ({ onNavigate }) => {
                 <img
                   src={member.img}
                   alt={member.role}
-                  className="w-full h-full object-cover grayscale contrast-110"
+                  className="w-full h-full object-cover object-[center_18%] grayscale contrast-110"
                 />
               </div>
               <span className="block text-[10.5px] uppercase tracking-[0.12em] text-[#7B7F78] mb-1.5">
@@ -356,10 +356,12 @@ export const ApproachPage: React.FC<ApproachPageProps> = ({ onNavigate }) => {
 
           <div className="relative z-10 max-w-[920px] mx-auto px-6 py-20 text-center">
             <RevealItem>
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/15 text-[12px] text-[#C6F662] mb-7">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                ))}
+              <div className="inline-flex flex-wrap items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/15 text-[12px] text-[#C6F662] mb-7">
+                <span className="inline-flex items-center gap-0.5 shrink-0">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="w-3.5 h-3.5 fill-current" />
+                  ))}
+                </span>
                 <span className="text-white/90 ml-1">
                   Google Verified Review · {currentReview.highlight}
                 </span>

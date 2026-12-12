@@ -59,7 +59,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({ onNavigate }) => {
               <img
                 src={featured.image}
                 alt={featured.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-[65%_30%]"
               />
               <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[11.5px] font-medium text-[#171A16]">
                 {featured.category}
@@ -112,7 +112,7 @@ export const InsightsPage: React.FC<InsightsPageProps> = ({ onNavigate }) => {
                     <img
                       src={article.image}
                       alt={article.title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-[65%_35%]"
                     />
                     <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/85 backdrop-blur-md text-[11px] font-medium text-[#171A16]">
                       {article.category}
